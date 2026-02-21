@@ -1,0 +1,860 @@
+/* CSS комментарий - объяснение стилей */
+/* Универсальный селектор (*) - применяется ко ВСЕМ элементам */
+/* Сброс стандартных отступов браузера */
+* {
+/* Убираем внешние отступы */
+margin: 0;
+/* Убираем внутренние отступы */
+padding: 0;
+/* box-sizing: border-box - padding и border включаются в ширину элемента */
+box-sizing: border-box;
+/* Основной шрифт для всех элементов */
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* CSS-переменные (custom properties) для удобства управления цветами */
+/* Объявляются в :root, чтобы быть доступными везде */
+:root {
+/* Основной цвет (синий) */
+--primary-color: #4a6fa5;
+/* Вторичный цвет (темно-синий) */
+--secondary-color: #166088;
+/* Акцентный цвет (бирюзовый) */
+--accent-color: #4fc3a1;
+/* Светлый цвет фон */
+--light-color: #f8f9fa;
+/* Темный цвет текста */
+--dark-color: #343a40;
+/* Цвет успеха (зеленый) */
+--success-color: #28a745;
+/* Цвет предупреждения (желтый) */
+--warning-color: #ffc107;
+/* Цвет ошибки (красный) */
+--danger-color: #dc3545;
+/* Серый цвет */
+--gray-color: #6c757d;
+/* Радиус скругления углов */
+--border-radius: 8px;
+/* Тень для элементов */
+--box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+/* Время анимаций */
+--transition: all 0.3s ease;
+}
+/* Стили для всего тела документа */
+body {
+/* Фон всей страницы */
+background-color: #f5f7fa;
+/* Цвет текста по умолчанию */
+color: var(--dark-color);
+/* Межстрочный интервал */
+line-height: 1.6;
+/* Минимальная высота = 100% высоты окна просмотра */
+min-height: 100vh;
+/* Flexbox контейнер с вертикальным направлением */
+display: flex;
+flex-direction: column;
+}
+/* Класс-контейнер для центрирования и ограничения ширины */
+.container {
+/* Ширина 100% */
+width: 100%;
+/* Максимальная ширина 1200px на больших экранах */
+max-width: 1200px;
+/* Автоматические отступы слева/справа для центрирования */
+margin: 0 auto;
+/* Внутренние отступы слева/справа */
+padding: 0 20px;
+}
+/* Стили для шапки сайта */
+.header {
+/* Градиентный фон от primary до secondary цвета */
+background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+/* Белый цвет текста */
+color: white;
+/* Внутренние отступы сверху/снизу 30px, слева/справа 0 */
+padding: 30px 0;
+/* Выравнивание текста по центру */
+text-align: center;
+/* Отступ снизу 30px */
+margin-bottom: 30px;
+/* Тень для шапки */
+box-shadow: var(--box-shadow);
+}
+/* Заголовок в шапке */
+.header h1 {
+/* Размер шрифта 2.5rem (40px если базовый 16px) */
+font-size: 2.5rem;
+/* Отступ снизу 10px */
+margin-bottom: 10px;
+}
+/* Иконка в заголовке */
+.header h1 i {
+/* Отступ справа от иконки 15px */
+margin-right: 15px;
+/* Золотой цвет иконки */
+color: #ffd700;
+}
+/* Подзаголовок в шапке */
+.subtitle {
+/* Размер шрифта 1.1rem */
+font-size: 1.1rem;
+/* Прозрачность 90% */
+opacity: 0.9;
+}
+/* Основной контент - контейнер для двух колонок */
+.main-content {
+/* Flexbox контейнер */
+display: flex;
+/* Перенос на новую строку при нехватке места */
+flex-wrap: wrap;
+/* Расстояние между колонками 30px */
+gap: 30px;
+/* Отступ снизу 40px */
+margin-bottom: 40px;
+/* Flex-grow: 1 - занимает все доступное пространство */
+flex: 1;
+}
+/* Левая колонка - боковая панель с формой */
+.sidebar {
+/* Flex-grow: 1 - занимает доступное пространство */
+flex: 1;
+/* Минимальная ширина 300px (не сожмется меньше) */
+min-width: 300px;
+/* Белый фон */
+background: white;
+/* Внутренние отступы 25px со всех сторон */
+padding: 25px;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Тень */
+box-shadow: var(--box-shadow);
+}
+/* Заголовок в боковой панели */
+.sidebar h2 {
+/* Цвет текста - secondary */
+color: var(--secondary-color);
+/* Отступ снизу 25px */
+margin-bottom: 25px;
+/* Внутренний отступ снизу 15px */
+padding-bottom: 15px;
+/* Нижняя граница 2px серого цвета */
+border-bottom: 2px solid #eee;
+/* Flexbox для выравнивания иконки и текста */
+display: flex;
+align-items: center;
+}
+/* Иконка в заголовке боковой панели */
+.sidebar h2 i {
+/* Отступ справа от иконки 10px */
+margin-right: 10px;
+/* Цвет иконки - акцентный */
+color: var(--accent-color);
+}
+/* Стили для группы полей формы */
+.form-group {
+/* Отступ снизу между группами полей 20px */
+margin-bottom: 20px;
+}
+/* Метка (label) для поля формы */
+.form-group label {
+/* Блочный элемент (занимает всю ширину) */
+display: block;
+/* Отступ снизу 8px от метки до поля ввода */
+margin-bottom: 8px;
+/* Жирный шрифт */
+font-weight: 600;
+/* Темный цвет текста */
+color: var(--dark-color);
+/* Flexbox для выравнивания иконки и текста */
+display: flex;
+align-items: center;
+}
+/* Иконка в метке */
+.form-group label i {
+/* Отступ справа от иконки 8px */
+margin-right: 8px;
+/* Фиксированная ширина для выравнивания */
+width: 20px;
+/* Цвет иконки - основной */
+color: var(--primary-color);
+}
+/* Стили для текстовых полей ввода */
+.form-group input[type="text"],
+.form-group input[type="number"] {
+/* Ширина 100% родительского элемента */
+width: 100%;
+/* Внутренние отступы: 12px сверху/снизу, 15px слева/справа */
+padding: 12px 15px;
+/* Граница 2px серого цвета */
+border: 2px solid #e1e5eb;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Размер шрифта 1rem (16px) */
+font-size: 1rem;
+/* Плавный переход для анимаций */
+transition: var(--transition);
+}
+/* Стили для поля ввода при фокусе (когда пользователь кликнул в поле) */
+.form-group input:focus {
+/* Убираем стандартную обводку браузера */
+outline: none;
+/* Меняем цвет границы на основной */
+border-color: var(--primary-color);
+/* Добавляем синюю тень вокруг поля */
+box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+}
+/* Мелкий текст под полем ввода */
+.form-group small {
+/* Блочный элемент */
+display: block;
+/* Отступ сверху 5px */
+margin-top: 5px;
+/* Серый цвет текста */
+color: var(--gray-color);
+/* Размер шрифта 0.85rem (13.6px) */
+font-size: 0.85rem;
+}
+/* Контейнер для тегов жанров */
+.genre-tags {
+/* Flexbox контейнер */
+display: flex;
+/* Перенос на новую строку при нехватке места */
+flex-wrap: wrap;
+/* Расстояние между тегами 8px */
+gap: 8px;
+/* Отступ снизу 10px */
+margin-bottom: 10px;
+}
+/* Отдельный тег жанра */
+.genre-tag {
+/* Фон серого цвета */
+background-color: #e9ecef;
+/* Внутренние отступы: 6px сверху/снизу, 12px слева/справа */
+padding: 6px 12px;
+/* Сильно скругленные углы (20px = овал) */
+border-radius: 20px;
+/* Размер шрифта 0.9rem (14.4px) */
+font-size: 0.9rem;
+/* Курсор в виде руки при наведении */
+cursor: pointer;
+/* Плавный переход для анимаций */
+transition: var(--transition);
+/* Прозрачная граница (зарезервировано место для активного состояния) */
+border: 1px solid transparent;
+}
+/* Состояние тега жанра при наведении курсора */
+.genre-tag:hover {
+/* Более темный фон при наведении */
+background-color: #d0d7e0;
+}
+/* Активное состояние тега жанра (когда выбран) */
+.genre-tag.active {
+/* Фон основного цвета */
+background-color: var(--primary-color);
+/* Белый цвет текста */
+color: white;
+/* Граница основного цвета */
+border-color: var(--primary-color);
+}
+/* Контейнер для группы радио-кнопок */
+.radio-group {
+/* Flexbox контейнер с вертикальным направлением */
+display: flex;
+flex-direction: column;
+/* Расстояние между элементами 12px */
+gap: 12px;
+}
+/* Метка для радио-кнопки */
+.radio-label {
+/* Flexbox для выравнивания элементов */
+display: flex;
+align-items: center;
+/* Курсор в виде руки при наведении */
+cursor: pointer;
+/* Внутренние отступы сверху/снизу 8px */
+padding: 8px 0;
+}
+/* Скрываем настоящую радио-кнопку (будем стилизовать .radio-custom) */
+.radio-label input {
+/* Скрываем элемент */
+display: none;
+}
+/* Кастомный элемент для стилизации радио-кнопки */
+.radio-custom {
+/* Ширина 20px */
+width: 20px;
+/* Высота 20px */
+height: 20px;
+/* Граница 2px серого цвета */
+border: 2px solid var(--gray-color);
+/* Круглая форма */
+border-radius: 50%;
+/* Отступ справа 10px */
+margin-right: 10px;
+/* Относительное позиционирование для псевдоэлемента */
+position: relative;
+/* Плавный переход для анимаций */
+transition: var(--transition);
+}
+/* Стили для кастомной радио-кнопки при выборе */
+/* :checked - псевдокласс для выбранной радио-кнопки */
+/* + - соседний селектор (элемент сразу после input) */
+.radio-label input:checked + .radio-custom {
+/* Граница основного цвета */
+border-color: var(--primary-color);
+/* Фон основного цвета */
+background-color: var(--primary-color);
+}
+/* Псевдоэлемент для внутреннего кружка выбранной радио-кнопки */
+/* ::after - создает виртуальный элемент после .radio-custom */
+.radio-label input:checked + .radio-custom::after {
+/* Обязательное свойство для псевдоэлементов */
+content: '';
+/* Абсолютное позиционирование относительно .radio-custom */
+position: absolute;
+/* Ширина внутреннего кружка 10px */
+width: 10px;
+/* Высота внутреннего кружка 10px */
+height: 10px;
+/* Белый фон */
+background: white;
+/* Круглая форма */
+border-radius: 50%;
+/* Позиционирование по центру */
+top: 50%;
+left: 50%;
+/* Сдвигаем на половину размера для точного центрирования */
+transform: translate(-50%, -50%);
+}
+/* Контейнер для звезд рейтинга */
+.rating-stars {
+/* Flexbox контейнер */
+display: flex;
+/* Расстояние между звездами 5px */
+gap: 5px;
+/* Отступ снизу 10px */
+margin-bottom: 10px;
+}
+/* Отдельная звезда рейтинга */
+.star {
+/* Размер шрифта 1.8rem (28.8px) */
+font-size: 1.8rem;
+/* Светло-серый цвет по умолчанию */
+color: #ddd;
+/* Курсор в виде руки при наведении */
+cursor: pointer;
+/* Плавный переход для анимаций */
+transition: var(--transition);
+}
+/* Состояние звезды при наведении и в активном состоянии */
+.star:hover,
+.star.active {
+/* Желтый цвет звезды */
+color: #ffc107;
+/* Увеличение на 10% при наведении */
+transform: scale(1.1);
+}
+/* Стили для всех кнопок */
+.btn {
+/* Внутренние отступы: 12px сверху/снизу, 24px слева/справа */
+padding: 12px 24px;
+/* Убираем стандартную границу */
+border: none;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Размер шрифта 1rem (16px) */
+font-size: 1rem;
+/* Жирный шрифт */
+font-weight: 600;
+/* Курсор в виде руки при наведении */
+cursor: pointer;
+/* Плавный переход для анимаций */
+transition: var(--transition);
+/* Flexbox для выравнивания иконки и текста */
+display: inline-flex;
+align-items: center;
+justify-content: center;
+/* Расстояние между иконкой и текстом 8px */
+gap: 8px;
+}
+/* Стили для основной кнопки (синей) */
+.btn-primary {
+/* Фон основного цвета */
+background-color: var(--primary-color);
+/* Белый цвет текста */
+color: white;
+/* Ширина 100% родительского элемента */
+width: 100%;
+/* Отступ снизу 10px */
+margin-bottom: 10px;
+}
+/* Состояние основной кнопки при наведении */
+.btn-primary:hover {
+/* Более темный фон */
+background-color: var(--secondary-color);
+/* Поднимаем кнопку на 2px */
+transform: translateY(-2px);
+}
+/* Стили для вторичной кнопки (серой) */
+.btn-secondary {
+/* Светло-серый фон */
+background-color: #e9ecef;
+/* Темный цвет текста */
+color: var(--dark-color);
+/* Ширина 100% родительского элемента */
+width: 100%;
+}
+/* Состояние вторичной кнопки при наведении */
+.btn-secondary:hover {
+/* Более темный серый фон */
+background-color: #d0d7e0;
+}
+/* Правая колонка - секция со списком книг */
+.book-list-section {
+/* Flex-grow: 2 - занимает в 2 раза больше места, чем sidebar */
+flex: 2;
+/* Минимальная ширина 300px */
+min-width: 300px;
+}
+/* Заголовок секции с фильтрами */
+.section-header {
+/* Flexbox для расположения заголовка и фильтров в ряд */
+display: flex;
+/* Распределение пространства между элементами */
+justify-content: space-between;
+/* Выравнивание по центру по вертикали */
+align-items: center;
+/* Перенос на новую строку при нехватке места */
+flex-wrap: wrap;
+/* Отступ снизу 25px */
+margin-bottom: 25px;
+/* Расстояние между элементами при переносе 15px */
+gap: 15px;
+}
+/* Заголовок h2 в секции */
+.section-header h2 {
+/* Цвет текста - secondary */
+color: var(--secondary-color);
+/* Flexbox для выравнивания иконки и текста */
+display: flex;
+align-items: center;
+}
+/* Иконка в заголовке секции */
+.section-header h2 i {
+/* Отступ справа от иконки 10px */
+margin-right: 10px;
+/* Цвет иконки - акцентный */
+color: var(--accent-color);
+}
+/* Контейнер для фильтров и поиска */
+.filters {
+/* Flexbox контейнер */
+display: flex;
+/* Расстояние между элементами 15px */
+gap: 15px;
+/* Перенос на новую строку при нехватке места */
+flex-wrap: wrap;
+}
+/* Выпадающий список для фильтрации */
+.filter-select {
+/* Внутренние отступы: 10px сверху/снизу, 15px слева/справа */
+padding: 10px 15px;
+/* Граница 2px серого цвета */
+border: 2px solid #e1e5eb;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Белый фон */
+background-color: white;
+/* Размер шрифта 1rem (16px) */
+font-size: 1rem;
+/* Темный цвет текста */
+color: var(--dark-color);
+/* Курсор в виде руки при наведении */
+cursor: pointer;
+/* Минимальная ширина 180px */
+min-width: 180px;
+}
+/* Состояние выпадающего списка при фокусе */
+.filter-select:focus {
+/* Убираем стандартную обводку браузера */
+outline: none;
+/* Меняем цвет границы на основной */
+border-color: var(--primary-color);
+}
+/* Контейнер для поля поиска */
+.search-box {
+/* Относительное позиционирование для абсолютного позиционирования иконки */
+position: relative;
+/* Минимальная ширина 250px */
+min-width: 250px;
+}
+/* Иконка поиска внутри поля */
+.search-box i {
+/* Абсолютное позиционирование относительно .search-box */
+position: absolute;
+/* 15px от левого края */
+left: 15px;
+/* 50% от верха */
+top: 50%;
+/* Сдвигаем на половину высоты для вертикального центрирования */
+transform: translateY(-50%);
+/* Серый цвет иконки */
+color: var(--gray-color);
+}
+/* Поле ввода для поиска */
+.search-box input {
+/* Ширина 100% родительского элемента */
+width: 100%;
+/* Внутренние отступы с учетом иконки слева */
+padding: 10px 15px 10px 45px;
+/* Граница 2px серого цвета */
+border: 2px solid #e1e5eb;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Размер шрифта 1rem (16px) */
+font-size: 1rem;
+}
+/* Контейнер для списка книг */
+.book-list {
+/* CSS Grid для создания сетки карточек */
+display: grid;
+/* Автоматическое создание колонок */
+/* repeat(auto-fill, ...) - заполняет доступное пространство */
+/* minmax(280px, 1fr) - минимальная ширина 280px, максимальная - равная доля
+пространства */
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+/* Расстояние между карточками 20px */
+gap: 20px;
+/* Отступ снизу 30px */
+margin-bottom: 30px;
+}
+/* Карточка книги */
+.book-card {
+/* Белый фон */
+background: white;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Внутренние отступы 20px со всех сторон */
+padding: 20px;
+/* Тень */
+box-shadow: var(--box-shadow);
+/* Плавный переход для анимаций */
+transition: var(--transition);
+/* Относительное позиционирование (если понадобится) */
+position: relative;
+/* Левая граница 5px основного цвета */
+border-left: 5px solid var(--primary-color);
+}
+/* Состояние карточки при наведении курсора */
+.book-card:hover {
+/* Поднимаем карточку на 5px */
+transform: translateY(-5px);
+/* Увеличиваем тень */
+box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+/* Модификатор для запланированных книг */
+.book-card.planned {
+/* Серая левая граница */
+border-left-color: var(--gray-color);
+}
+/* Модификатор для читаемых сейчас книг */
+.book-card.reading {
+/* Желтая левая граница */
+border-left-color: var(--warning-color);
+}
+/* Модификатор для прочитанных книг */
+.book-card.read {
+/* Зеленая левая граница */
+border-left-color: var(--success-color);
+}
+/* Заголовок книги в карточке */
+.book-title {
+/* Размер шрифта 1.3rem (20.8px) */
+font-size: 1.3rem;
+/* Жирный шрифт */
+font-weight: 700;
+/* Отступ снизу 8px */
+margin-bottom: 8px;
+/* Темный цвет текста */
+color: var(--dark-color);
+}
+/* Автор книги в карточке */
+.book-author {
+/* Основной цвет текста */
+color: var(--primary-color);
+/* Отступ снизу 10px */
+margin-bottom: 10px;
+/* Жирный шрифт */
+font-weight: 600;
+/* Flexbox для выравнивания иконки и текста */
+display: flex;
+align-items: center;
+}
+/* Иконка автора */
+.book-author i {
+/* Отступ справа от иконки 8px */
+margin-right: 8px;
+}
+/* Мета-информация о книге (год, количество жанров) */
+.book-meta {
+/* Flexbox для расположения элементов в ряд */
+display: flex;
+/* Распределение пространства между элементами */
+justify-content: space-between;
+/* Серый цвет текста */
+color: var(--gray-color);
+/* Размер шрифта 0.9rem (14.4px) */
+font-size: 0.9rem;
+/* Отступ снизу 15px */
+margin-bottom: 15px;
+/* Внутренний отступ снизу 15px */
+padding-bottom: 15px;
+/* Нижняя граница 1px серого цвета */
+border-bottom: 1px solid #eee;
+}
+/* Контейнер для жанров книги */
+.book-genres {
+/* Flexbox контейнер */
+display: flex;
+/* Перенос на новую строку при нехватке места */
+flex-wrap: wrap;
+/* Расстояние между жанрами 5px */
+gap: 5px;
+/* Отступ снизу 15px */
+margin-bottom: 15px;
+}
+/* Отдельный жанр книги */
+.book-genre {
+/* Светло-серый фон */
+background-color: #e9ecef;
+/* Внутренние отступы: 4px сверху/снизу, 10px слева/справа */
+padding: 4px 10px;
+/* Скругленные углы 12px */
+border-radius: 12px;
+/* Размер шрифта 0.8rem (12.8px) */
+font-size: 0.8rem;
+}
+/* Статус книги */
+.book-status {
+/* Строчно-блочный элемент */
+display: inline-block;
+/* Внутренние отступы: 4px сверху/снизу, 12px слева/справа */
+padding: 4px 12px;
+/* Сильно скругленные углы (овал) */
+border-radius: 20px;
+/* Размер шрифта 0.85rem (13.6px) */
+font-size: 0.85rem;
+/* Жирный шрифт */
+font-weight: 600;
+/* Отступ снизу 15px */
+margin-bottom: 15px;
+}
+/* Модификатор для статуса "Запланирована" */
+.status-planned {
+/* Светло-серый фон */
+background-color: #e9ecef;
+/* Серый цвет текста */
+color: var(--gray-color);
+}
+/* Модификатор для статуса "Читаю сейчас" */
+.status-reading {
+/* Светло-желтый фон */
+background-color: #fff3cd;
+/* Темно-желтый цвет текста */
+color: #856404;
+}
+/* Модификатор для статуса "Прочитана" */
+.status-read {
+/* Светло-зеленый фон */
+background-color: #d4edda;
+/* Темно-зеленый цвет текста */
+color: #155724;
+}
+/* Рейтинг книги (звезды) */
+.book-rating {
+/* Желтый цвет звезд */
+color: #ffc107;
+/* Размер шрифта 1.1rem (17.6px) */
+font-size: 1.1rem;
+/* Отступ снизу 15px */
+margin-bottom: 15px;
+}
+/* Контейнер для кнопок действий (редактировать, удалить) */
+.book-actions {
+/* Flexbox для расположения кнопок справа */
+display: flex;
+justify-content: flex-end;
+/* Расстояние между кнопками 10px */
+gap: 10px;
+}
+/* Кнопка-иконка (круглая) */
+.btn-icon {
+/* Ширина 36px */
+width: 36px;
+/* Высота 36px */
+height: 36px;
+/* Круглая форма */
+border-radius: 50%;
+/* Flexbox для центрирования иконки */
+display: flex;
+align-items: center;
+justify-content: center;
+/* Курсор в виде руки при наведении */
+cursor: pointer;
+/* Плавный переход для анимаций */
+transition: var(--transition);
+/* Убираем стандартную границу */
+border: none;
+/* Размер шрифта 1rem (16px) */
+font-size: 1rem;
+}
+/* Кнопка редактирования */
+.btn-edit {
+/* Светло-голубой фон */
+background-color: #e3f2fd;
+/* Основной цвет иконки */
+color: var(--primary-color);
+}
+/* Состояние кнопки редактирования при наведении */
+.btn-edit:hover {
+/* Более темный голубой фон */
+background-color: #bbdefb;
+}
+/* Кнопка удаления */
+.btn-delete {
+/* Светло-красный фон */
+background-color: #fde8e8;
+/* Красный цвет иконки */
+color: var(--danger-color);
+}
+/* Состояние кнопки удаления при наведении */
+.btn-delete:hover {
+/* Более темный красный фон */
+background-color: #f8c6c6;
+}
+/* Состояние пустой библиотеки */
+.empty-state {
+/* Занимает все колонки в grid (от первой до последней) */
+grid-column: 1 / -1;
+/* Выравнивание текста по центру */
+text-align: center;
+/* Внутренние отступы: 60px сверху/снизу, 20px слева/справа */
+padding: 60px 20px;
+/* Серый цвет текста */
+color: var(--gray-color);
+}
+/* Иконка в состоянии пустой библиотеки */
+.empty-state i {
+/* Отступ снизу 20px */
+margin-bottom: 20px;
+/* Очень светлый серый цвет */
+color: #e1e5eb;
+}
+/* Заголовок в состоянии пустой библиотеки */
+.empty-state h3 {
+/* Отступ снизу 10px */
+margin-bottom: 10px;
+/* Темный цвет текста */
+color: var(--dark-color);
+}
+/* Блок статистики */
+.stats {
+/* Flexbox для расположения элементов в ряд */
+display: flex;
+/* Равномерное распределение пространства между элементами */
+justify-content: space-around;
+/* Белый фон */
+background: white;
+/* Внутренние отступы 20px со всех сторон */
+padding: 20px;
+/* Скругленные углы */
+border-radius: var(--border-radius);
+/* Тень */
+box-shadow: var(--box-shadow);
+/* Отступ сверху 20px */
+margin-top: 20px;
+}
+/* Элемент статистики */
+.stat-item {
+/* Выравнивание текста по центру */
+text-align: center;
+}
+/* Число в статистике */
+.stat-number {
+/* Блочный элемент */
+display: block;
+/* Размер шрифта 2.5rem (40px) */
+font-size: 2.5rem;
+/* Жирный шрифт */
+font-weight: 700;
+/* Основной цвет */
+color: var(--primary-color);
+}
+/* Текст в статистике */
+.stat-label {
+/* Серый цвет текста */
+color: var(--gray-color);
+/* Размер шрифта 0.9rem (14.4px) */
+font-size: 0.9rem;
+}
+/* Подвал сайта */
+.footer {
+/* Темный фон */
+background-color: var(--dark-color);
+/* Белый цвет текста */
+color: white;
+/* Выравнивание текста по центру */
+text-align: center;
+/* Внутренние отступы: 25px сверху/снизу, 0 слева/справа */
+padding: 25px 0;
+/* Автоматический отступ сверху (прижимает подвал к низу) */
+margin-top: auto;
+}
+/* Дополнительная информация в подвале */
+.footer-note {
+/* Светло-серый цвет текста */
+color: #adb5bd;
+/* Размер шрифта 0.9rem (14.4px) */
+font-size: 0.9rem;
+/* Отступ сверху 5px */
+margin-top: 5px;
+}
+/* Медиа-запрос для адаптивности на экранах меньше 768px */
+/* @media - условное правило для разных размеров экрана */
+@media (max-width: 768px) {
+/* На маленьких экранах меняем направление main-content */
+.main-content {
+/* Вертикальное направление (колонки друг под другом) */
+flex-direction: column;
+}
+/* На маленьких экранах меняем расположение заголовка и фильтров */
+.section-header {
+/* Вертикальное направление */
+flex-direction: column;
+/* Выравнивание по левому краю */
+align-items: flex-start;
+}
+/* На маленьких экранах фильтры занимают всю ширину */
+.filters {
+width: 100%;
+}
+/* На маленьких экранах выпадающий список и поиск занимают всю ширину */
+.filter-select, .search-box {
+width: 100%;
+}
+/* На маленьких экранах одна колонка в списке книг */
+.book-list {
+/* Одна колонка на всю ширину */
+grid-template-columns: 1fr;
+}
+/* На маленьких экранах уменьшаем заголовок */
+.header h1 {
+font-size: 2rem;
+}
+/* На маленьких экранах статистика в колонку */
+.stats {
+/* Вертикальное направление */
+flex-direction: column;
+/* Расстояние между элементами 20px */
+gap: 20px;
+}
+}
